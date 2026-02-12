@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Formação IA &amp; Automação | Luminous Tech</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Satoshi:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#6C5CE7",
+                        "secondary": "#00D2FF",
+                        "background-dark": "#0A0A0F",
+                        "surface": "#12121A",
+                        "surface-hover": "#1A1A2E",
+                        "text-main": "#F0F0F5",
+                        "text-muted": "#8B8B9E",
+                    },
+                    fontFamily: {
+                        "display": ["Clash Display", "sans-serif"],
+                        "body": ["Satoshi", "Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"],
+                    },
+                    backgroundImage: {
+                        'gradient-glow': 'linear-gradient(135deg, #6C5CE7 0%, #00D2FF 100%)',
+                        'noise': "url('https://grainy-gradients.vercel.app/noise.svg')",
+                    },
+                    boxShadow: {
+                        'glow': '0 0 40px -10px rgba(108, 92, 231, 0.3)',
+                        'glow-hover': '0 0 60px -5px rgba(108, 92, 231, 0.5)',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom Utilities */
+        .glass {
+            background: rgba(18, 18, 26, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .glass-card {
+            background: rgba(26, 26, 46, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(108, 92, 231, 0.15);
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, #F0F0F5 0%, #6C5CE7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .text-gradient-accent {
+            background: linear-gradient(135deg, #6C5CE7 0%, #00D2FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Accordion transition */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-background-dark text-text-main font-body antialiased overflow-x-hidden selection:bg-primary/30 selection:text-white">
+<!-- Top Navigation -->
+<nav class="fixed top-0 left-0 right-0 z-40 glass border-b border-white/5 transition-all duration-300">
+<div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="size-6 bg-gradient-to-br from-primary to-secondary rounded-full blur-[2px] opacity-80 absolute"></div>
+<div class="size-6 bg-gradient-to-br from-primary to-secondary rounded-full relative z-10 flex items-center justify-center text-[10px] font-bold text-white font-mono">
+                    IA
+                </div>
+<span class="font-display font-semibold text-white tracking-tight ml-2">Luminous Tech</span>
+</div>
+<div class="flex items-center gap-8">
+<div class="hidden md:flex items-center gap-6 text-sm font-medium text-text-muted">
+<a class="hover:text-white transition-colors" href="#curriculum">Currículo</a>
+<a class="hover:text-white transition-colors" href="#pricing">Preço</a>
+</div>
+<button class="bg-primary hover:bg-primary/90 text-white text-sm font-bold px-5 py-2 rounded-lg transition-all shadow-[0_0_15px_rgba(108,92,231,0.3)] hover:shadow-[0_0_25px_rgba(108,92,231,0.5)]">
+                    Inscrever-se
+                </button>
+</div>
+</div>
+</nav>
+<!-- Hero Section -->
+<section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+<!-- Background Ambient Glows -->
+<div class="absolute top-0 left-1/4 w-[600px] h-[600px] bg-primary/20 rounded-full blur-[120px] -translate-y-1/2 pointer-events-none"></div>
+<div class="absolute bottom-0 right-1/4 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[100px] translate-y-1/3 pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-6 relative z-10 flex flex-col items-center text-center">
+<!-- Status Badge -->
+<div class="mb-8 animate-fade-in-up">
+<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-primary/30 bg-primary/10 text-primary font-mono text-xs tracking-wider">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-primary"></span>
+</span>
+                    TURMA_02 :: ABERTA
+                </span>
+</div>
+<!-- Headline -->
+<h1 class="font-display font-semibold text-5xl md:text-7xl leading-[1.1] tracking-tight mb-6 max-w-4xl">
+                Domine a Engenharia de <br/>
+<span class="text-gradient-accent">IA &amp; Automação</span>
+</h1>
+<!-- Subhead -->
+<p class="text-text-muted text-lg md:text-xl max-w-2xl mb-10 leading-relaxed font-light">
+                Deixe de ser apenas um usuário de ChatGPT. Construa agentes autônomos, integre APIs e crie sistemas que valem 6 dígitos.
+            </p>
+<!-- CTA Group -->
+<div class="flex flex-col sm:flex-row items-center gap-4 mb-20">
+<a class="h-14 px-8 flex items-center justify-center rounded-lg bg-white text-background-dark font-bold text-base hover:bg-gray-100 transition-colors" href="#pricing">
+                    Começar Agora
+                </a>
+<a class="h-14 px-8 flex items-center justify-center rounded-lg border border-white/10 bg-white/5 text-white font-medium text-base hover:bg-white/10 transition-colors backdrop-blur-sm" href="#curriculum">
+                    Ver Grade Curricular
+                </a>
+</div>
+<!-- Social Proof / Abstract Visual -->
+<div class="w-full max-w-5xl h-[400px] relative mt-10 rounded-xl overflow-hidden border border-white/5 bg-surface/50 backdrop-blur-sm flex items-center justify-center group" data-alt="Abstract 3D geometric glass interface showing code nodes and automation flows">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-background-dark/80 z-10"></div>
+<!-- Abstract UI Representation -->
+<div class="relative w-full h-full p-8 grid grid-cols-3 gap-8 opacity-60 group-hover:opacity-80 transition-opacity duration-700">
+<div class="col-span-2 space-y-4">
+<div class="h-8 w-3/4 bg-white/5 rounded"></div>
+<div class="h-32 w-full bg-white/5 rounded border border-white/5"></div>
+<div class="flex gap-4">
+<div class="h-20 w-1/3 bg-primary/10 border border-primary/20 rounded"></div>
+<div class="h-20 w-1/3 bg-white/5 rounded"></div>
+</div>
+</div>
+<div class="col-span-1 space-y-4 pt-12">
+<div class="h-40 w-full bg-gradient-to-br from-primary/20 to-secondary/10 border border-white/10 rounded-lg shadow-glow"></div>
+<div class="h-4 w-1/2 bg-white/5 rounded"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Pain Points (The Old Way) -->
+<section class="py-32 relative">
+<div class="max-w-7xl mx-auto px-6">
+<div class="flex flex-col md:flex-row gap-16 items-start">
+<!-- Left: Copy -->
+<div class="md:w-1/3 sticky top-32">
+<h2 class="font-display text-4xl font-semibold mb-6 leading-tight">
+                        Pare de <br/>
+<span class="text-white/40">Copiar e Colar</span>
+</h2>
+<p class="text-text-muted text-lg mb-8">
+                        A maioria dos profissionais está presa no ciclo de prompts manuais. É hora de evoluir para engenharia real.
+                    </p>
+<div class="h-px w-24 bg-gradient-to-r from-primary to-transparent"></div>
+</div>
+<!-- Right: Grid -->
+<div class="md:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Card 1 -->
+<div class="group p-8 rounded-xl bg-surface border-l-2 border-primary hover:-translate-y-1 transition-transform duration-300 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-primary text-4xl mb-4">content_copy</span>
+<h3 class="text-xl font-bold text-white mb-2">Prompts Soltos</h3>
+<p class="text-text-muted text-sm leading-relaxed">Você perde horas refinando prompts manualmente para tarefas que deveriam ser automáticas.</p>
+</div>
+<!-- Card 2 -->
+<div class="group p-8 rounded-xl bg-surface border-l-2 border-white/10 hover:border-secondary hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-secondary text-4xl mb-4">link_off</span>
+<h3 class="text-xl font-bold text-white mb-2">Sem Integração</h3>
+<p class="text-text-muted text-sm leading-relaxed">Suas ferramentas de IA não conversam com seu CRM, Email ou Banco de Dados.</p>
+</div>
+<!-- Card 3 -->
+<div class="group p-8 rounded-xl bg-surface border-l-2 border-white/10 hover:border-primary hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-primary text-4xl mb-4">memory</span>
+<h3 class="text-xl font-bold text-white mb-2">Memória Curta</h3>
+<p class="text-text-muted text-sm leading-relaxed">O ChatGPT esquece o contexto do seu projeto na metade da conversa.</p>
+</div>
+<!-- Card 4 -->
+<div class="group p-8 rounded-xl bg-surface border-l-2 border-white/10 hover:border-secondary hover:-translate-y-1 transition-all duration-300 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-secondary text-4xl mb-4">paid</span>
+<h3 class="text-xl font-bold text-white mb-2">Baixo Valor</h3>
+<p class="text-text-muted text-sm leading-relaxed">O mercado paga pouco por "prompts". Ele paga muito por sistemas autônomos.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Solution Pillars -->
+<section class="py-24 border-y border-white/5 bg-background-dark relative overflow-hidden">
+<div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-primary/5 via-background-dark to-background-dark pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-6 relative z-10">
+<div class="mb-16 text-center">
+<h2 class="font-display text-3xl md:text-5xl font-semibold mb-4">O Novo Stack</h2>
+<p class="text-text-muted">A tecnologia que você vai dominar.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+<!-- Pillar 1 -->
+<div class="group relative p-6 rounded-lg bg-surface/50 border border-white/5 hover:bg-surface hover:border-primary/30 transition-all duration-300">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="mb-4 font-mono text-xs text-primary">01_FUNDAMENTOS</div>
+<h3 class="text-xl font-bold text-white mb-2">Python &amp; APIs</h3>
+<p class="text-sm text-text-muted">A base da engenharia. Aprenda a conectar qualquer sistema.</p>
+</div>
+<!-- Pillar 2 -->
+<div class="group relative p-6 rounded-lg bg-surface/50 border border-white/5 hover:bg-surface hover:border-secondary/30 transition-all duration-300">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-secondary to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="mb-4 font-mono text-xs text-secondary">02_LOW-CODE</div>
+<h3 class="text-xl font-bold text-white mb-2">n8n Mastery</h3>
+<p class="text-sm text-text-muted">Orquestração visual de fluxos complexos em tempo recorde.</p>
+</div>
+<!-- Pillar 3 -->
+<div class="group relative p-6 rounded-lg bg-surface/50 border border-white/5 hover:bg-surface hover:border-primary/30 transition-all duration-300">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-primary to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="mb-4 font-mono text-xs text-primary">03_AGENTES</div>
+<h3 class="text-xl font-bold text-white mb-2">CrewAI &amp; LangChain</h3>
+<p class="text-sm text-text-muted">Crie times de agentes autônomos que trabalham para você.</p>
+</div>
+<!-- Pillar 4 -->
+<div class="group relative p-6 rounded-lg bg-surface/50 border border-white/5 hover:bg-surface hover:border-secondary/30 transition-all duration-300">
+<div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-secondary to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<div class="mb-4 font-mono text-xs text-secondary">04_NEGÓCIOS</div>
+<h3 class="text-xl font-bold text-white mb-2">Venda &amp; Escala</h3>
+<p class="text-sm text-text-muted">Como precificar, vender e entregar projetos de 5 e 6 dígitos.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Curriculum Section -->
+<section class="py-32 relative" id="curriculum">
+<div class="max-w-4xl mx-auto px-6">
+<div class="flex items-end justify-between mb-12 border-b border-white/10 pb-6">
+<div>
+<h2 class="font-display text-4xl font-semibold text-white">Grade Curricular</h2>
+<p class="text-text-muted mt-2">Do zero ao sistema autônomo completo.</p>
+</div>
+<div class="hidden md:block">
+<span class="font-mono text-sm px-3 py-1 bg-surface border border-white/10 rounded text-text-muted">12 MÓDULOS</span>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Module 1 -->
+<details class="group rounded-lg bg-surface border border-white/5 open:bg-surface-hover open:border-primary/30 transition-colors duration-300">
+<summary class="flex items-center justify-between p-6 cursor-pointer select-none">
+<div class="flex items-center gap-6">
+<span class="font-mono text-text-muted group-open:text-primary">01</span>
+<h3 class="text-lg font-bold text-white">Mindset e Fundamentos de IA</h3>
+</div>
+<span class="material-symbols-outlined text-text-muted group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 pt-0 pl-[4.5rem] text-text-muted space-y-3">
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>A Nova Economia da IA</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>LLMs vs Agentes: A grande diferença</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>Setup do Ambiente de Desenvolvimento</span>
+</div>
+</div>
+</details>
+<!-- Module 2 -->
+<details class="group rounded-lg bg-surface border border-white/5 open:bg-surface-hover open:border-primary/30 transition-colors duration-300">
+<summary class="flex items-center justify-between p-6 cursor-pointer select-none">
+<div class="flex items-center gap-6">
+<span class="font-mono text-text-muted group-open:text-primary">02</span>
+<h3 class="text-lg font-bold text-white">Lógica de Programação &amp; Python Moderno</h3>
+</div>
+<span class="material-symbols-outlined text-text-muted group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 pt-0 pl-[4.5rem] text-text-muted space-y-3">
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>Variáveis, Funções e Estruturas de Dados</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>Consumindo APIs REST com Python</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>Manipulação de JSON para IA</span>
+</div>
+</div>
+</details>
+<!-- Module 3 -->
+<details class="group rounded-lg bg-surface border border-white/5 open:bg-surface-hover open:border-primary/30 transition-colors duration-300">
+<summary class="flex items-center justify-between p-6 cursor-pointer select-none">
+<div class="flex items-center gap-6">
+<span class="font-mono text-text-muted group-open:text-primary">03</span>
+<h3 class="text-lg font-bold text-white">Automação Visual com n8n</h3>
+</div>
+<span class="material-symbols-outlined text-text-muted group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 pt-0 pl-[4.5rem] text-text-muted space-y-3">
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>Instalação Self-Hosted do n8n</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>Webhooks e Triggers</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>Criando seu primeiro Chatbot de Atendimento</span>
+</div>
+</div>
+</details>
+<!-- Module 4 -->
+<details class="group rounded-lg bg-surface border border-white/5 open:bg-surface-hover open:border-primary/30 transition-colors duration-300">
+<summary class="flex items-center justify-between p-6 cursor-pointer select-none">
+<div class="flex items-center gap-6">
+<span class="font-mono text-text-muted group-open:text-primary">04</span>
+<h3 class="text-lg font-bold text-white">Engenharia de Agentes (CrewAI)</h3>
+</div>
+<span class="material-symbols-outlined text-text-muted group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="px-6 pb-6 pt-0 pl-[4.5rem] text-text-muted space-y-3">
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>Arquitetura Multi-Agente</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>Tools e Memory em Agentes</span>
+</div>
+<div class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-base">check_circle</span>
+<span>Projeto: Agente de Pesquisa de Mercado</span>
+</div>
+</div>
+</details>
+</div>
+<div class="mt-8 text-center">
+<p class="text-sm text-text-muted italic">+ 8 Módulos avançados sobre OpenAI API, Vector Databases, Fine-Tuning e Vendas.</p>
+</div>
+</div>
+</section>
+<!-- Pricing Section -->
+<section class="py-32 relative flex justify-center" id="pricing">
+<!-- Glow Behind Card -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-primary/20 rounded-full blur-[100px] pointer-events-none z-0"></div>
+<div class="relative z-10 w-full max-w-lg px-6">
+<div class="glass-card rounded-2xl p-10 shadow-glow hover:shadow-glow-hover transition-shadow duration-500 transform hover:-translate-y-1">
+<div class="flex justify-between items-start mb-8">
+<div>
+<span class="inline-block px-3 py-1 rounded bg-secondary/10 text-secondary text-xs font-bold tracking-widest mb-3">LIFETIME ACCESS</span>
+<h3 class="text-2xl font-bold text-white">Engenheiro de IA</h3>
+</div>
+<div class="text-right">
+<p class="text-text-muted line-through text-sm">R$ 997</p>
+<p class="font-display text-4xl font-bold text-white">R$ 497</p>
+<p class="text-xs text-text-muted mt-1">ou 12x de R$ 49,90</p>
+</div>
+</div>
+<div class="h-px w-full bg-gradient-to-r from-transparent via-white/20 to-transparent mb-8"></div>
+<ul class="space-y-4 mb-10">
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+<span class="text-text-main text-sm">Acesso vitalício a todo o conteúdo</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+<span class="text-text-main text-sm">12 Módulos (Python, n8n, CrewAI)</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+<span class="text-text-main text-sm">Comunidade exclusiva no Discord</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+<span class="text-text-main text-sm">Templates de Contratos &amp; Propostas</span>
+</li>
+<li class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary text-xl">check_circle</span>
+<span class="text-text-main text-sm">Certificado de Conclusão</span>
+</li>
+</ul>
+<button class="w-full h-14 rounded-lg bg-gradient-to-r from-primary to-secondary text-white font-bold text-lg shadow-[0_4px_20px_rgba(108,92,231,0.4)] hover:shadow-[0_4px_30px_rgba(0,210,255,0.4)] hover:scale-[1.02] transition-all duration-200">
+                    Garantir Acesso Completo
+                </button>
+<p class="text-center text-xs text-text-muted mt-4 flex items-center justify-center gap-1">
+<span class="material-symbols-outlined text-sm">lock</span>
+                    Pagamento 100% seguro via Stripe
+                </p>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="border-t border-white/5 py-12 bg-background-dark text-center relative z-10">
+<div class="max-w-7xl mx-auto px-6">
+<p class="text-text-muted text-sm mb-4">
+                © 2024 Luminous Tech Education. Todos os direitos reservados.
+            </p>
+<div class="flex justify-center gap-6 text-xs text-text-muted/60">
+<a class="hover:text-white transition-colors" href="#">Termos de Uso</a>
+<a class="hover:text-white transition-colors" href="#">Privacidade</a>
+<a class="hover:text-white transition-colors" href="#">Suporte</a>
+</div>
+</div>
+</footer>
+</body></html>
